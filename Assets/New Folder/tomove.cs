@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class tomove : MonoBehaviour
 {
-    public List<PathNode> pathNodes = new List<PathNode>();
+    public List<PathNodes> pathNodes = new List<PathNodes>();
 
     [Header("鄰居距離")]
     public float nodeDis = 5.5f;
@@ -23,7 +23,7 @@ public class tomove : MonoBehaviour
 
         foreach (GameObject obj in tagObj)
         {
-            PathNode node = new PathNode(obj);
+            PathNodes node = new PathNodes(obj);
             pathNodes.Add(node);
         }
         Debug.Log($"將{pathNodes.Count}轉");
@@ -34,15 +34,15 @@ public class tomove : MonoBehaviour
         {
             foreach(var nodeB in pathNodes)
             {
-                if (nodeA == nodeB)continue ;
-                float distance=Vector3.Distance(nodeA.position, nodeB.position);
-                if (distance <= nodeDis)
-                {
-                    if(!nodeA.neighbors.Contains(nodeB))
-                    {
-                        nodeA.neighbors.Add(nodeB);
-                    }
-                }
+                //if (nodeA == nodeB)continue ;
+                //float distance=Vector3.Distance(nodeA.position, nodeB.position);
+                //if (distance <= nodeDis)
+                //{
+                //    if(!nodeA.neighbors.Contains(nodeB))
+                //    {
+                //        nodeA.neighbors.Add(nodeB);
+                //    }
+                //}
             }
         }
     }
@@ -52,7 +52,7 @@ public class tomove : MonoBehaviour
         
     }
 }
-public class PathNode
+public class PathNodes
     {
     public GameObject gameObject;//節點物件
     public Vector3 position;//世界座標
@@ -64,7 +64,7 @@ public class PathNode
     public float fCost => gCost + hCost;
     public PathNode parent;//回朔
 
-    public PathNode(GameObject obj)
+    public PathNodes(GameObject obj)
     {
         gameObject = obj;
         position = obj.transform.position;
