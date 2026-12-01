@@ -5,14 +5,16 @@ TagManager:
   serializedVersion: 3
   tags:
   - Node
+  - wall
+  - terrain
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - terrain
   - Water
   - UI
-  - 
+  - wall
   - 
   - 
   - 
